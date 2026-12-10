@@ -3,10 +3,82 @@
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="utf-8" />
-    <title>MY PORTFOLIO</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SAGAYNO | PORTFOLIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Welcome to My Portfolio</h1>
-<p>this my portfolio my nigga<p>
+
+  <header class="nav">
+    <a href="#top" class="logo">YN</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button id="themeBtn" class="theme-btn" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </header>
+
+  <main id="top">
+
+
+      <section class="hero">
+      <p class="hello">Hi, I’m</p>
+      <h1>Your Name</h1>
+      <p class="role">Student developer who builds simple, useful websites.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn">See my work</a>
+        <a href="#contact" class="btn btn-outline">Contact me</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About me</h2>
+      <div class="about-grid">
+        <img src="https://via.placeholder.com/300" alt="Photo of Your Name" class="photo">
+        <div>
+          <p>I’m a [year] student taking [course] at [school]. I enjoy [what you like doing, e.g. designing websites, solving problems, making games].</p>
+          <p>Right now I’m learning [current focus], and I want to become a [goal job/career].</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Git &amp; GitHub</li>
+        <li>Visual Studio</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="projects" id="projectList"></div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>Want to collab or get in contact? The following may be useful:</p>
+      <ul class="contact-links">
+        <li><a href="mailto:jorelyuan.sagayno@cvsu.edu.ph">jorelyuan.sagayno@cvsu.edu.ph</a></li>
+        <li><a href="https://github.com/kalVizla" target="_blank">GitHub</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span>Jorel Yuan Vizcayno Sagayno</p>
+  </footer>
+
+  <script src="script.js"></script>
+
 </body>
 </html>
