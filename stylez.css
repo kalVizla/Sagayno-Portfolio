@@ -19,10 +19,17 @@ body.dark {
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: "Manrope", Arial, sans-serif;
-  background: var(--bg);
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 60%
+  );
+  background-repeat: no-repeat;
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.65;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 a { color: var(--accent); }
@@ -53,6 +60,14 @@ h2 { font-size: 1.8rem; margin-bottom: 1.5rem; }
 .hero h1 { font-size: clamp(3rem, 10vw, 6rem); font-weight: 800; line-height: 1; margin: .3rem 0 1rem; }
 .role { font-size: 1.25rem; color: var(--muted); max-width: 30ch; }
 .hero-actions { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero {
+min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background: transparent;
+}
 
 .btn {
   padding: .8rem 1.5rem; border-radius: 8px;
@@ -96,4 +111,93 @@ footer { text-align: center; padding: 2rem; color: var(--muted); }
   nav.open { display: flex; }
   .about-grid { grid-template-columns: 1fr; }
   .photo { max-width: 180px; }
+}
+
+.demo-modal[hidden] {
+  display: none;
+}
+
+.demo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.demo-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.demo-modal-box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 720px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.demo-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.demo-modal-close {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.25rem 0.6rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.demo-modal-body video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #000;
+}
+
+.contact-links {
+  list-style: none;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact-links li {
+  margin-bottom: 0;
+  font-size: 1.1rem;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.contact-links a:hover {
+  text-decoration: underline;
+}
+
+.contact-icon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.contact-links a:hover .contact-icon {
+  transform: translateX(2px);
 }
